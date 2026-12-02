@@ -646,3 +646,47 @@ body {
         display: none;
     }
 }
+/* OPENING CURTAIN */
+.curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    pointer-events: none;
+}
+
+.curtain-left,
+.curtain-right {
+    width: 50%;
+    height: 100%;
+    background: #171717;
+    position: relative;
+}
+
+.curtain-left {
+    border-right: 1px solid #8b6b4a;
+    animation: openLeft 1.8s ease-in-out forwards;
+}
+
+.curtain-right {
+    border-left: 1px solid #8b6b4a;
+    animation: openRight 1.8s ease-in-out forwards;
+}
+
+@keyframes openLeft {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes openRight {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
