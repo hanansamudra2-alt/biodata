@@ -511,3 +511,106 @@ footer {
         gap: 8px;
     }
 }
+
+/* =========================
+   OPENING ANIMATION
+========================= */
+
+body {
+    animation: websiteOpening 1.2s ease both;
+}
+
+@keyframes websiteOpening {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animasi elemen hero */
+.hero-content {
+    animation: heroReveal 1.2s ease both;
+}
+
+.hero-image {
+    animation: imageReveal 1.4s ease both;
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes imageReveal {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* =========================
+   ROBOT CURSOR FOLLOWER
+========================= */
+
+.robot-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 58px;
+    height: 58px;
+    z-index: 9999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 5px 12px rgba(163, 77, 92, 0.35));
+    will-change: left, top;
+}
+
+.robot-cursor svg {
+    width: 100%;
+    height: 100%;
+    animation: robotFloat 2s ease-in-out infinite;
+}
+
+@keyframes robotFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(5deg);
+    }
+}
+
+/* Robot tidak ditampilkan di layar sentuh */
+@media (hover: none), (max-width: 650px) {
+    .robot-cursor {
+        display: none;
+    }
+}
+
+/* Menghormati pengaturan reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .hero-content,
+    .hero-image,
+    .robot-cursor svg {
+        animation: none;
+    }
+}
