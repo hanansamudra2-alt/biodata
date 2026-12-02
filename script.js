@@ -1,27 +1,28 @@
 
 const robot = document.getElementById("robotCursor");
 
-let mouseX = -100;
-let mouseY = -100;
+if (robot) {
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
 
-let robotX = -100;
-let robotY = -100;
+    document.addEventListener("pointermove", (event) => {
+        targetX = event.clientX;
+        targetY = event.clientY;
 
-// Mengikuti posisi mouse
-document.addEventListener("mousemove", (event) => {
-    mouseX = event.clientX;
-    mouseY = event.clientY;
-});
+        robot.classList.add("visible");
+    });
 
-// Animasi gerakan robot yang halus
-function animateRobot() {
-    robotX += (mouseX - robotX) * 0.12;
-    robotY += (mouseY - robotY) * 0.12;
+    function animateRobot() {
+        currentX += (targetX - currentX) * 0.15;
+        currentY += (targetY - currentY) * 0.15;
 
-    robot.style.left = robotX + "px";
-    robot.style.top = robotY + "px";
+        robot.style.left = currentX + "px";
+        robot.style.top = currentY + "px";
 
-    requestAnimationFrame(animateRobot);
+        requestAnimationFrame(animateRobot);
+    }
+
+    animateRobot();
 }
-
-animateRobot();
