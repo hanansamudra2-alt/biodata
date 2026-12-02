@@ -2,24 +2,35 @@
 const robot = document.getElementById("robotCursor");
 
 if (robot) {
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
 
-    document.addEventListener("pointermove", (event) => {
-        targetX = event.clientX;
-        targetY = event.clientY;
+    let robotX = mouseX;
+    let robotY = mouseY;
+
+    // Ambil posisi cursor
+    function updateMouse(event) {
+        mouseX = event.clientX;
+        mouseY = event.clientY;
 
         robot.classList.add("visible");
-    });
+    }
 
+    document.addEventListener("pointermove", updateMouse);
+
+    // Tetap perbarui posisi saat halaman di-scroll
+    window.addEventListener("scroll", () => {
+        robot.style.left = robotX + "px";
+        robot.style.top = robotY + "px";
+    }, { passive: true });
+
+    // Animasi mengikuti cursor
     function animateRobot() {
-        currentX += (targetX - currentX) * 0.15;
-        currentY += (targetY - currentY) * 0.15;
+        robotX += (mouseX - robotX) * 0.18;
+        robotY += (mouseY - robotY) * 0.18;
 
-        robot.style.left = currentX + "px";
-        robot.style.top = currentY + "px";
+        robot.style.left = robotX + "px";
+        robot.style.top = robotY + "px";
 
         requestAnimationFrame(animateRobot);
     }
