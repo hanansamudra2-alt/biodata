@@ -37,3 +37,11 @@ if (robot) {
 
     animateRobot();
 }
+// OPENING CURTAIN
+window.addEventListener("load", function () {
+    const curtain = document.getElementById("curtain");
+
+    setTimeout(() => {
+        curtain.remove();
+    }, 2000);
+});
