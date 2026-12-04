@@ -567,42 +567,106 @@ body {
 
 
 /* OPENING ANIMATION */
-body {
-    animation: pageOpening 1.2s ease both;
+/* OPENING SCREEN */
+.opening-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #171717;
 }
 
-@keyframes pageOpening {
-    from { opacity: 0; }
-    to { opacity: 1; }
+.welcome-content {
+    position: absolute;
+    z-index: 2;
+    text-align: center;
+    color: #f5f0e8;
+    animation: welcomeFade 0.5s ease;
 }
 
-.hero-content {
-    animation: heroReveal 1.2s ease both;
+.welcome-content h1 {
+    font-size: 100px;
+    color: #b8956a;
+    margin-bottom: 15px;
 }
 
-.hero-image {
-    animation: imageReveal 1.4s ease both;
+.welcome-content p {
+    font-size: 20px;
+    letter-spacing: 4px;
+    font-weight: 600;
 }
 
-@keyframes heroReveal {
-    from {
-        opacity: 0;
-        transform: translateY(35px);
-    }
+.welcome-content span {
+    display: block;
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #b8956a;
+}
+
+.curtain-left,
+.curtain-right {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: #171717;
+    z-index: 1;
+}
+
+.curtain-left {
+    left: 0;
+    border-right: 1px solid #8b6b4a;
+}
+
+.curtain-right {
+    right: 0;
+    border-left: 1px solid #8b6b4a;
+}
+
+.opening-screen.open .curtain-left {
+    animation: curtainLeft 1.5s ease-in-out forwards;
+}
+
+.opening-screen.open .curtain-right {
+    animation: curtainRight 1.5s ease-in-out forwards;
+}
+
+.opening-screen.open .welcome-content {
+    animation: welcomeOut 0.5s ease forwards;
+}
+
+@keyframes curtainLeft {
+    to { transform: translateX(-100%); }
+}
+
+@keyframes curtainRight {
+    to { transform: translateX(100%); }
+}
+
+@keyframes welcomeOut {
     to {
-        opacity: 1;
-        transform: translateY(0);
+        opacity: 0;
+        transform: scale(1.1);
     }
 }
 
-@keyframes imageReveal {
-    from {
-        opacity: 0;
-        transform: translateX(35px);
+@keyframes welcomeFade {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .welcome-content h1 {
+        font-size: 75px;
     }
-    to {
-        opacity: 1;
-        transform: translateX(0);
+
+    .welcome-content p {
+        font-size: 14px;
+        letter-spacing: 2px;
     }
 }
 
