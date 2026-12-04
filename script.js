@@ -45,3 +45,30 @@ window.addEventListener("load", function () {
         curtain.remove();
     }, 2000);
 });
+// COUNTDOWN DAN OPENING CURTAIN
+window.addEventListener("load", function () {
+    const opening = document.getElementById("openingScreen");
+    const countdown = document.getElementById("countdown");
+
+    let number = 3;
+
+    const timer = setInterval(() => {
+        number--;
+
+        if (number > 0) {
+            countdown.textContent = number;
+        } else {
+            clearInterval(timer);
+
+            countdown.textContent = "WELCOME";
+
+            setTimeout(() => {
+                opening.classList.add("open");
+            }, 700);
+
+            setTimeout(() => {
+                opening.remove();
+            }, 2300);
+        }
+    }, 1000);
+});
