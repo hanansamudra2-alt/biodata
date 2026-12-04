@@ -690,3 +690,24 @@ body {
         transform: translateX(100%);
     }
 }
+.back-button {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    z-index: 9999;
+    padding: 12px 22px;
+    background: rgba(20, 20, 30, 0.75);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    background: white;
+    color: black;
+    transform: translateX(-5px);
+}
