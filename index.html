@@ -11,7 +11,18 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 
-<body>
+<body>\n
+    <!-- OPENING CURTAIN -->
+    <div class="curtain" id="curtain" aria-hidden="true">
+        <div class="curtain-panel curtain-panel-left"></div>
+        <div class="curtain-panel curtain-panel-right"></div>
+    </div>
+
+    <!-- BACK BUTTON -->
+    <button class="back-button" id="backButton" type="button" aria-label="Kembali ke halaman sebelumnya">
+        <span aria-hidden="true">←</span> Kembali
+    </button>
+
 
     <!-- NAVBAR -->
     <nav class="navbar">
@@ -267,5 +278,23 @@
         <p>Designed with purpose.</p>
     </footer>
 
-</body>
+
+    <!-- ROBOT CURSOR -->
+    <div class="robot-cursor" id="robotCursor" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="presentation">
+            <path d="M32 5v7" class="robot-antenna"/>
+            <circle cx="32" cy="5" r="3" class="robot-antenna-dot"/>
+            <rect x="12" y="15" width="40" height="34" rx="12" class="robot-head"/>
+            <rect x="18" y="23" width="28" height="15" rx="6" class="robot-face"/>
+            <circle cx="25" cy="30" r="3" class="robot-eye"/>
+            <circle cx="39" cy="30" r="3" class="robot-eye"/>
+            <path d="M26 42h12" class="robot-mouth"/>
+            <path d="M12 27H7v12h6M52 27h5v12h-6" class="robot-ear"/>
+            <path d="M22 49v6m20-6v6" class="robot-leg"/>
+            <path d="M16 56h10m12 0h10" class="robot-foot"/>
+        </svg>
+    </div>
+
+    <script src="script.js"></script>
+\n</body>
 </html>
